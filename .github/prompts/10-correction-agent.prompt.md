@@ -9,7 +9,17 @@ agent: "agent"
 
 Implement the contradicted-claim correction stage as one independently reviewable change.
 
-Do not create a branch, commit, push, or pull request.
+## Git And Pull Request Workflow
+
+After the prerequisite gate passes and before editing:
+
+1. Create and switch to `dev/xanderjudge/10-correction-agent` from the branch containing the accepted PR 09 work. If the branch already exists, verify that it is the intended branch and preserve its existing work; never overwrite or reset it.
+2. Keep commits focused on this prompt and exclude unrelated or user-authored changes.
+3. After implementation and validation, review the complete diff, commit the work with a descriptive message, and push the branch to `origin`.
+4. Open a pull request for review with the title `PR 10: Correction Agent`. Target the repository's default branch after its prerequisite changes are present there.
+5. Write a substantive pull request description based on the delivered code, not a copy of this prompt. Include sections for `Summary`, `Implementation`, `Validation`, and `Risks and follow-ups`; explain eligibility and no-correction behavior, grounded generation, citation validation, immutable persistence, routing, and adversarial safeguards, and list exact test results plus any checks that could not run.
+
+Use the repository's configured Git hosting workflow, such as `gh pr create`, and report the pull request URL. Do not claim completion without an open pull request. If authentication, permissions, or remote configuration prevents creation, stop and report the exact blocker and the state of the local or pushed branch.
 
 ## Prerequisite Gate
 
@@ -167,4 +177,4 @@ Report every skipped runtime check and its missing prerequisite exactly.
 
 ## Final Handoff
 
-Summarize eligibility, no-correction behavior, correction schema, grounding/citation validation, persistence/routing, files changed, commands and results, and skipped live-model checks. State the exact correction revision contract PR 12 should consume and any blockers without broadening scope. Confirm no branch, commit, push, or PR was created.
+Summarize eligibility, no-correction behavior, correction schema, grounding/citation validation, persistence/routing, files changed, commands and results, and skipped live-model checks. State the exact correction revision contract PR 12 should consume and any blockers without broadening scope. Include the branch name, commit SHA or SHAs, and pull request URL, and briefly confirm what the pull request description covers.

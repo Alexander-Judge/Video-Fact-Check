@@ -9,7 +9,17 @@ agent: "agent"
 
 Implement the first independently reviewable change for the Video-Fact-Check project. Work autonomously through implementation and validation.
 
-Do not create a branch, commit, push, or pull request.
+## Git And Pull Request Workflow
+
+After the prerequisite gate passes and before editing:
+
+1. Create and switch to `dev/xanderjudge/01-architecture-scaffold` from the repository's default branch. If the branch already exists, verify that it is the intended branch and preserve its existing work; never overwrite or reset it.
+2. Keep commits focused on this prompt and exclude unrelated or user-authored changes.
+3. After implementation and validation, review the complete diff, commit the work with a descriptive message, and push the branch to `origin`.
+4. Open a pull request for review with the title `PR 01: Architecture And Monorepo Scaffold` against the repository's default branch.
+5. Write a substantive pull request description based on the delivered code, not a copy of this prompt. Include sections for `Summary`, `Implementation`, `Validation`, and `Risks and follow-ups`; explain the monorepo structure, FastAPI and Next.js shells, local services, CI, and architecture documentation, and list exact test results plus any checks that could not run.
+
+Use the repository's configured Git hosting workflow, such as `gh pr create`, and report the pull request URL. Do not claim completion without an open pull request. If authentication, permissions, or remote configuration prevents creation, stop and report the exact blocker and the state of the local or pushed branch.
 
 ## Product Context
 
@@ -160,4 +170,4 @@ Finish with a concise report containing:
 2. Commands run and their results.
 3. Any checks not run and why.
 4. Decisions or deviations that later PRs must know.
-5. A clear statement that no Git branch, commit, push, or PR was created.
+5. The branch name, commit SHA or SHAs, pull request URL, and a brief confirmation of what the pull request description covers.

@@ -9,7 +9,17 @@ agent: "agent"
 
 Implement the end-to-end evaluation and release-gating system as one independently reviewable change.
 
-Do not create a branch, commit, push, or pull request.
+## Git And Pull Request Workflow
+
+After the prerequisite gate passes and before editing:
+
+1. Create and switch to `dev/xanderjudge/13-evaluation-quality-gates` from the branch containing the accepted PR 12 work. If the branch already exists, verify that it is the intended branch and preserve its existing work; never overwrite or reset it.
+2. Keep commits focused on this prompt and exclude unrelated or user-authored changes.
+3. After implementation and validation, review the complete diff, commit the work with a descriptive message, and push the branch to `origin`.
+4. Open a pull request for review with the title `PR 13: Evaluation And Quality Gates`. Target the repository's default branch after its prerequisite changes are present there.
+5. Write a substantive pull request description based on the delivered code, not a copy of this prompt. Include sections for `Summary`, `Implementation`, `Validation`, and `Risks and follow-ups`; explain corpus composition, evaluators, metrics, lineage and citation invariants, adversarial suites, regression baselines, CI profiles, and release thresholds, and list exact measured results plus any checks that could not run.
+
+Use the repository's configured Git hosting workflow, such as `gh pr create`, and report the pull request URL. Do not claim completion without an open pull request. If authentication, permissions, or remote configuration prevents creation, stop and report the exact blocker and the state of the local or pushed branch.
 
 ## Prerequisite Gate
 
@@ -236,4 +246,4 @@ Report exact skipped profiles, sample limitations, and all threshold/invariant r
 
 ## Final Handoff
 
-Summarize corpus composition/licensing, evaluator architecture, hard invariants, measured thresholds, CI profiles, baseline workflow, commands and results, actual scores, skipped model runs, and known coverage gaps. State the exact readiness artifacts and operational limits PR 14 must consume. Confirm no branch, commit, push, or PR was created.
+Summarize corpus composition/licensing, evaluator architecture, hard invariants, measured thresholds, CI profiles, baseline workflow, commands and results, actual scores, skipped model runs, and known coverage gaps. State the exact readiness artifacts and operational limits PR 14 must consume. Include the branch name, commit SHA or SHAs, and pull request URL, and briefly confirm what the pull request description covers.

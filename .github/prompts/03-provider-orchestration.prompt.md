@@ -9,7 +9,17 @@ agent: "agent"
 
 Implement the provider and job-coordination foundation as one reviewable change.
 
-Do not create a branch, commit, push, or pull request.
+## Git And Pull Request Workflow
+
+After the prerequisite gate passes and before editing:
+
+1. Create and switch to `dev/xanderjudge/03-provider-orchestration` from the branch containing the accepted PR 02 work. If the branch already exists, verify that it is the intended branch and preserve its existing work; never overwrite or reset it.
+2. Keep commits focused on this prompt and exclude unrelated or user-authored changes.
+3. After implementation and validation, review the complete diff, commit the work with a descriptive message, and push the branch to `origin`.
+4. Open a pull request for review with the title `PR 03: Provider Interfaces And Pipeline Orchestration`. Target the repository's default branch after its prerequisite changes are present there.
+5. Write a substantive pull request description based on the delivered code, not a copy of this prompt. Include sections for `Summary`, `Implementation`, `Validation`, and `Risks and follow-ups`; explain the provider protocols, deterministic fixtures, state machine, task routing, idempotency, and retry behavior, and list exact test results plus any checks that could not run.
+
+Use the repository's configured Git hosting workflow, such as `gh pr create`, and report the pull request URL. Do not claim completion without an open pull request. If authentication, permissions, or remote configuration prevents creation, stop and report the exact blocker and the state of the local or pushed branch.
 
 ## Prerequisite Gate
 
@@ -144,4 +154,4 @@ Do not install or contact real AI/search services for this PR. Report unavailabl
 
 ## Final Handoff
 
-Report protocols, queue/state decisions, tests and results, skipped checks, and exact extension points for PR 04 and PR 06 onward. Confirm no Git operation beyond read-only inspection was performed.
+Report protocols, queue/state decisions, tests and results, skipped checks, and exact extension points for PR 04 and PR 06 onward. Include the branch name, commit SHA or SHAs, and pull request URL, and briefly confirm what the pull request description covers.

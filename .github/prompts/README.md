@@ -2,7 +2,7 @@
 
 These workspace prompt files are implementation briefs for the Video-Fact-Check roadmap. Run them from VS Code with **Chat: Run Prompt...** or choose the corresponding entry from the chat prompt picker.
 
-Each prompt instructs the coding agent to implement and validate one reviewable PR-sized change. The agent must not create branches, commits, pushes, or pull requests. Review the resulting working-tree changes and Git diff before deciding how to commit them.
+Each prompt instructs the coding agent to implement and validate one reviewable change, create its named `dev/xanderjudge/<feature-number>-<purpose>` branch, commit and push the validated work, and open a pull request for review. Every pull request description must explain the delivered code, implementation decisions, validation results, and remaining risks or follow-ups rather than merely copying the prompt.
 
 ## Product Boundaries
 
@@ -45,46 +45,47 @@ Recommended waves:
 1. Run PRs 01, 02, 03, and 04 sequentially.
 2. PR 05 may begin from PR 02 contracts with deterministic mocks, but integrate it after PR 04. Run PR 06 after PR 04.
 3. Run PRs 06, 07, 08, and 09 sequentially.
-4. PRs 10 and 11 may run concurrently only in separate user-created branches or worktrees based on the same integrated PR 09 state.
+4. PRs 10 and 11 may run concurrently only in separate worktrees based on the same integrated PR 09 state; each prompt creates its own named feature branch.
 5. Merge PRs 05, 10, and 11, then run PRs 12, 13, and 14 sequentially.
 
 ## Parallel Isolation
 
-PRs 10 and 11 are the only implementation prompts designed to run in parallel. Run them from separate user-created branches or worktrees at the same integrated PR 09 parent, then review and merge both before PR 12. Do not run two prompts concurrently in one working tree.
+PRs 10 and 11 are the only implementation prompts designed to run in parallel. Run them from separate worktrees at the same integrated PR 09 parent, allow each prompt to create its named branch, then review and merge both pull requests before PR 12. Do not run two prompts concurrently in one working tree.
 
 ## Prompt Index
 
-| PR | Prompt | Purpose |
-| --- | --- | --- |
-| 01 | `01-architecture-scaffold.prompt.md` | Monorepo, local services, CI, health checks, and initial docs |
-| 02 | `02-domain-contracts.prompt.md` | Canonical schemas, persistence, migrations, provenance, and generated API types |
-| 03 | `03-provider-orchestration.prompt.md` | Provider protocols, deterministic fixtures, queues, retries, and stage coordination |
-| 04 | `04-secure-media-ingestion.prompt.md` | Uploads, direct media URLs, SSRF defenses, FFmpeg validation, and retention |
-| 05 | `05-submission-progress-ui.prompt.md` | Accessible submission, consent, progress, cancellation, and errors |
-| 06 | `06-transcript-agent.prompt.md` | Local timestamped transcription and uncertainty preservation |
-| 07 | `07-claim-extraction-agent.prompt.md` | Atomic, traceable, checkability-aware claims |
-| 08 | `08-evidence-retrieval-agent.prompt.md` | Balanced search, safe retrieval, exact passages, and source provenance |
-| 09 | `09-verdict-adjudication-agent.prompt.md` | Eight-label evidence adjudication and deterministic routing |
-| 10 | `10-correction-agent.prompt.md` | Evidence-bounded corrections for contradicted claims |
-| 11 | `11-expansion-agent.prompt.md` | Evidence-bounded context for supported claims |
-| 12 | `12-automated-public-reports.prompt.md` | Publication validator, indexed reports, revisions, and management actions |
-| 13 | `13-evaluation-quality-gates.prompt.md` | Gold corpus, metrics, adversarial tests, and release thresholds |
-| 14 | `14-deployment-hardening.prompt.md` | Production profiles, lifecycle jobs, observability, backups, and load tests |
+| PR | Prompt | Branch | Purpose |
+| --- | --- | --- | --- |
+| 01 | `01-architecture-scaffold.prompt.md` | `dev/xanderjudge/01-architecture-scaffold` | Monorepo, local services, CI, health checks, and initial docs |
+| 02 | `02-domain-contracts.prompt.md` | `dev/xanderjudge/02-domain-contracts` | Canonical schemas, persistence, migrations, provenance, and generated API types |
+| 03 | `03-provider-orchestration.prompt.md` | `dev/xanderjudge/03-provider-orchestration` | Provider protocols, deterministic fixtures, queues, retries, and stage coordination |
+| 04 | `04-secure-media-ingestion.prompt.md` | `dev/xanderjudge/04-secure-media-ingestion` | Uploads, direct media URLs, SSRF defenses, FFmpeg validation, and retention |
+| 05 | `05-submission-progress-ui.prompt.md` | `dev/xanderjudge/05-submission-progress-ui` | Accessible submission, consent, progress, cancellation, and errors |
+| 06 | `06-transcript-agent.prompt.md` | `dev/xanderjudge/06-transcript-agent` | Local timestamped transcription and uncertainty preservation |
+| 07 | `07-claim-extraction-agent.prompt.md` | `dev/xanderjudge/07-claim-extraction` | Atomic, traceable, checkability-aware claims |
+| 08 | `08-evidence-retrieval-agent.prompt.md` | `dev/xanderjudge/08-evidence-retrieval` | Balanced search, safe retrieval, exact passages, and source provenance |
+| 09 | `09-verdict-adjudication-agent.prompt.md` | `dev/xanderjudge/09-verdict-adjudication` | Eight-label evidence adjudication and deterministic routing |
+| 10 | `10-correction-agent.prompt.md` | `dev/xanderjudge/10-correction-agent` | Evidence-bounded corrections for contradicted claims |
+| 11 | `11-expansion-agent.prompt.md` | `dev/xanderjudge/11-expansion-agent` | Evidence-bounded context for supported claims |
+| 12 | `12-automated-public-reports.prompt.md` | `dev/xanderjudge/12-automated-public-reports` | Publication validator, indexed reports, revisions, and management actions |
+| 13 | `13-evaluation-quality-gates.prompt.md` | `dev/xanderjudge/13-evaluation-quality-gates` | Gold corpus, metrics, adversarial tests, and release thresholds |
+| 14 | `14-deployment-hardening.prompt.md` | `dev/xanderjudge/14-deployment-hardening` | Production profiles, lifecycle jobs, observability, backups, and load tests |
 
 ## Overnight Safety Checklist
 
 Before starting a prompt:
 
 1. Ensure its prerequisite PRs are present and their checks pass.
-2. Start from a clean, user-created branch or worktree if isolation is needed.
-3. Confirm required local services and disk space are available.
-4. Do not place secrets in prompt arguments or tracked environment files.
-5. Keep only one prompt active per working tree.
+2. Start from a clean worktree on the branch containing the accepted prerequisite changes; the prompt creates its feature branch after its gate passes.
+3. Confirm the `origin` remote and Git hosting authentication can push a branch and create a pull request.
+4. Confirm required local services and disk space are available.
+5. Do not place secrets in prompt arguments or tracked environment files.
+6. Keep only one prompt active per working tree.
 
 After an agent finishes:
 
 1. Read its reported commands and verify no check was presented as passing when it was skipped.
-2. Inspect `git status` and `git diff` for scope creep, generated artifacts, media, model weights, or credentials.
+2. Open the reported pull request and inspect its commits and diff for scope creep, generated artifacts, media, model weights, or credentials.
 3. Run the repository's affected checks independently.
 4. Review evidence-lineage and security invariants before merging.
 5. Merge prerequisite changes before launching the next dependent prompt.
